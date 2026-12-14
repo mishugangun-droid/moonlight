@@ -5,11 +5,7 @@ pluginManagement {
         mavenCentral()
     }
 }
-dependencyResolutionManagement {
-    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
-    repositories {
-        maven { url = 'https://maven.fabricmc.net/' }
-        mavenCentral()
-    }
-}
+
+// Do not enforce settings-only repositories: Fabric Loom adds a project-level
+// remapped-mod repository during plugin application.
 rootProject.name = 'Moonlight-Client'
