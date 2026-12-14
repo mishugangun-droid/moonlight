@@ -5,6 +5,7 @@ import dev.moonlight.client.module.ClientModule;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.client.input.MouseButtonEvent;
 
 public final class MoonlightClickGui extends Screen {
     private static final int PANEL = 0xF20D0D12;
@@ -51,8 +52,11 @@ public final class MoonlightClickGui extends Screen {
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        if (button != 0) return super.mouseClicked(mouseX, mouseY, button);
+    public boolean mouseClicked(MouseButtonEvent click, boolean doubled) {
+        double mouseX = click.x();
+        double mouseY = click.y();
+        int button = click.button();
+        if (button != 0) return super.mouseClicked(click, doubled);
         int tabY = panelY + 55;
         if (mouseY >= tabY && mouseY <= tabY + 22) {
             int index = (int) ((mouseX - (panelX + 14)) / 100);
@@ -69,7 +73,7 @@ public final class MoonlightClickGui extends Screen {
             }
             y += 30;
         }
-        return super.mouseClicked(mouseX, mouseY, button);
+        return super.mouseClicked(click, doubled);
     }
 
     @Override public boolean isPauseScreen() { return false; }
