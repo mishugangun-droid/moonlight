@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "moonlight",
+  "version": "${version}",
+  "name": "Moonlight Client",
+  "description": "A visual-focused client interface with configurable HUD and ClickGUI.",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.moonlight.client.MoonlightClient"] },
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
